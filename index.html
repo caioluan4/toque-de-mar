@@ -227,6 +227,15 @@ html:has(.fim-ano-faixa.ativo) section{scroll-margin-top:170px}
 .btn.fim-ano-opt:hover{background:#F0D493}
 @media (max-width:440px){ .btn.fim-ano-opt{white-space:normal;padding-left:14px;padding-right:14px;gap:8px;font-size:12px;letter-spacing:.05em;line-height:1.3} }
 .fim-ano-tag{position:absolute;top:-9px;right:22px;padding:3px 9px;border-radius:999px;background:#fff;color:#1B4470;font-size:9px;font-weight:700;letter-spacing:.12em;white-space:nowrap;box-shadow:0 3px 8px rgba(0,0,0,.2)}
+.fim-ano-bloco{display:flex;flex-wrap:wrap;align-items:center;gap:24px 44px;padding:36px 40px;border-radius:20px;background:linear-gradient(150deg,rgba(232,199,126,.2) 0%,rgba(232,199,126,.05) 65%);border:1px solid rgba(232,199,126,.5);backdrop-filter:blur(6px)}
+.fim-ano-bloco .t{flex:1 1 380px;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.fim-ano-badge{padding:5px 12px;border-radius:999px;background:var(--ouro);color:var(--ouro-ink);font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.fim-ano-bloco h2{font-size:clamp(27px,5.6vw,38px);line-height:1.1}
+.fim-ano-bloco h2 .serif{color:var(--ouro)}
+.fim-ano-bloco p{max-width:56ch;color:rgba(255,255,255,.86);font-size:17px;font-weight:300;line-height:1.6;text-wrap:pretty}
+.btn.fim-ano-cta{flex:0 0 auto;background:var(--ouro);color:var(--ouro-ink)}
+.btn.fim-ano-cta:hover{background:#F0D493}
+@media (max-width:600px){ .fim-ano-bloco{padding:26px 22px;gap:22px} .fim-ano-bloco p{font-size:15.5px} .btn.fim-ano-cta{flex:1 1 100%;white-space:normal;text-align:center;font-size:12.5px;letter-spacing:.06em;padding:17px 16px} }
 @media (max-width:520px){
   .fim-ano-faixa{flex-wrap:nowrap;justify-content:space-between;gap:12px;padding-top:9px;padding-bottom:9px;font-size:12.5px;text-align:left}
   .fim-ano-faixa{gap:10px;padding-top:8px;padding-bottom:8px;font-size:12px}
@@ -281,6 +290,20 @@ html:has(.fim-ano-faixa.ativo) section{scroll-margin-top:170px}
     <a class="btn light" href="#" onclick="openModal('locOverlay',event)" data-goatcounter-click="lp-como-chegar">Como Chegar <span>→</span></a>
   </div>
   <div class="meta"><span>Águas Claras, Brasília/DF</span><span class="dot"></span><span>Seg e Ter · 11h às 19h</span><span class="dot"></span><span>Qua a Sáb · 11h às 20h</span><span class="dot"></span><span>Domingo fechado</span><span class="dot"></span><span style="color:var(--claro)">★ 4,9 no Google</span></div>
+</section>
+
+<!-- Temporário: encomendas de fim de ano (some sozinho em 01/01/2027) -->
+<section class="sec" id="fim-de-ano" data-ate="2027-01-01T00:00:00-03:00">
+  <div class="wrap">
+    <div class="fim-ano-bloco">
+      <div class="t">
+        <span class="fim-ano-badge">Por tempo limitado</span>
+        <h2>Confraternizações de <span class="serif">fim de ano</span></h2>
+        <p>Salgados, pratos e caldos para a sua mesa de Natal, Ano Novo ou festa da firma. As encomendas são feitas por um WhatsApp só para elas. Chame lá e combine tudo direto com a gente.</p>
+      </div>
+      <a class="btn fim-ano-cta" href="https://wa.me/5561995933677?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Toque%20de%20Mar%20e%20gostaria%20de%20fazer%20uma%20encomenda%20de%20fim%20de%20ano." target="_blank" rel="noopener" data-goatcounter-click="lp-fim-de-ano-bloco"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" style="flex:none"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span>Encomendar pelo WhatsApp</span></a>
+    </div>
+  </div>
 </section>
 
 <section class="sec" id="loja">
