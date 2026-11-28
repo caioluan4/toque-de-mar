@@ -219,17 +219,16 @@ footer{border-top:1px solid rgba(255,255,255,.14);background:rgba(12,32,54,.5);b
 [data-ate]:not(.ativo){display:none!important}
 .fim-ano-faixa{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 16px;padding:11px max(18px,env(safe-area-inset-right,0px)) 11px max(18px,env(safe-area-inset-left,0px));background:var(--ouro);color:var(--ouro-ink);font-size:14.5px;font-weight:500;line-height:1.4;text-align:center}
 .fim-ano-faixa b{font-weight:700}
+html:has(.fim-ano-faixa.ativo) section{scroll-margin-top:170px}
 .fim-ano-faixa .go{display:inline-flex;align-items:center;gap:7px;padding:7px 15px;border-radius:999px;background:var(--ouro-ink);color:var(--ouro);font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;transition:background .16s}
 .fim-ano-faixa:hover .go{background:#000}
 .fim-ano-faixa .go svg{width:14px;height:14px;flex:none}
-.fim-ano-selo{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:7px 7px 7px 16px;border-radius:999px;background:rgba(232,199,126,.14);border:1px solid rgba(232,199,126,.6);color:#fff;font-size:14px;font-weight:400;line-height:1.35;text-align:left;transition:background .16s,border-color .16s}
-.fim-ano-selo:hover{background:rgba(232,199,126,.24);border-color:var(--ouro)}
-.fim-ano-selo b{color:var(--ouro);font-weight:600}
-.fim-ano-selo .go{flex:none;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--ouro);color:var(--ouro-ink);font-size:14px}
 @media (max-width:520px){
   .fim-ano-faixa{flex-wrap:nowrap;justify-content:space-between;gap:12px;padding-top:9px;padding-bottom:9px;font-size:12.5px;text-align:left}
-  .fim-ano-faixa .go{padding:7px 12px;font-size:10.5px;letter-spacing:.08em}
-  .fim-ano-selo{font-size:12.5px;gap:8px;padding:6px 6px 6px 13px}
+  .fim-ano-faixa{gap:10px;padding-top:8px;padding-bottom:8px;font-size:12px}
+  .fim-ano-faixa .go{flex:none;width:32px;height:32px;padding:0;justify-content:center}
+  .fim-ano-faixa .go svg{width:16px;height:16px}
+  .fim-ano-faixa .go-txt{display:none}
 }
 </style>
 <script>if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('rv');</script>
@@ -238,9 +237,9 @@ footer{border-top:1px solid rgba(255,255,255,.14);background:rgba(12,32,54,.5);b
 <div class="bg"></div><div class="tint"></div><div class="veil"></div>
 
 <div class="page">
-<!-- Temporário: encomendas de fim de ano (some sozinho em 01/01/2027) -->
-<a class="fim-ano-faixa" data-ate="2027-01-01T00:00:00-03:00" href="https://wa.me/5561995933677?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Toque%20de%20Mar%20e%20gostaria%20de%20fazer%20uma%20encomenda%20de%20fim%20de%20ano." target="_blank" rel="noopener" data-goatcounter-click="lp-fim-de-ano-faixa"><span>Sua ceia com o sabor do mar. <b>Encomendas de Natal e Ano Novo abertas!</b></span><span class="go"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Encomendar</span></a>
 <header>
+  <!-- Temporário: encomendas de fim de ano (some sozinho em 01/01/2027) -->
+  <a class="fim-ano-faixa" data-ate="2027-01-01T00:00:00-03:00" href="https://wa.me/5561995933677?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Toque%20de%20Mar%20e%20gostaria%20de%20fazer%20uma%20encomenda%20de%20fim%20de%20ano." target="_blank" rel="noopener" data-goatcounter-click="lp-fim-de-ano-faixa"><span>Confraternizações com o sabor do mar. <b>Encomendas de fim de ano abertas!</b></span><span class="go"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span class="go-txt">Encomendar</span></span></a>
   <div class="bar">
     <a class="brand" href="#topo"><img src="assets/logo-white.png" alt="Toque de Mar"><span>Toque de Mar</span></a>
     <nav>
@@ -271,8 +270,6 @@ footer{border-top:1px solid rgba(255,255,255,.14);background:rgba(12,32,54,.5);b
 <section class="hero" id="topo">
   <img src="assets/logo-white.png" alt="">
   <p class="eyebrow">Salgados Gourmet</p>
-  <!-- Temporário: encomendas de fim de ano (some sozinho em 01/01/2027) -->
-  <a class="fim-ano-selo" data-ate="2027-01-01T00:00:00-03:00" href="https://wa.me/5561995933677?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Toque%20de%20Mar%20e%20gostaria%20de%20fazer%20uma%20encomenda%20de%20fim%20de%20ano." target="_blank" rel="noopener" data-goatcounter-click="lp-fim-de-ano-selo"><span><b>Natal e Ano Novo</b> · Encomendas pelo WhatsApp exclusivo</span><span class="go">→</span></a>
   <h1><span class="serif">Frutos do mar</span> de um jeito que você nunca provou.</h1>
   <p class="lead">Salgados, pratos e caldos feitos com frutos do mar selecionados, todos os dias.</p>
   <div class="cta-row">
