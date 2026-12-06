@@ -1,0 +1,64 @@
+# Monitor do domínio: falha (e o GitHub manda e-mail) se
+#  - o DNS apontar para qualquer endereço que não seja do GitHub Pages
+#    (foi o que derrubou o site em 05/12/2026: a Hostinger recolocou um A e um AAAA dela);
+#  - o site ou o linktree não responderem 200 por HTTPS;
+#  - o domínio estiver a menos de 30 dias de vencer.
+name: Monitor do domínio
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"   # a cada 6 horas
+  workflow_dispatch:
+
+env:
+  DOMAIN: toquedemar.com.br
+  PATHS: "/ /links/"
+  DIAS_AVISO_VENCIMENTO: "30"
+
+jobs:
+  checar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verificar DNS, HTTPS e vencimento
+        run: |
+          set -u
+          command -v dig >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq dnsutils; }
+          falhou=0
+          erro() { echo "::error::$1"; falhou=1; }
+
+          # 1) DNS: só endereços do GitHub Pages, perguntando ao servidor oficial do domínio e a resolvedores públicos
+          ns=$(dig +short NS "$DOMAIN" | head -1)
+          [ -n "$ns" ] || erro "não consegui descobrir os nameservers de $DOMAIN"
+          for srv in $ns 1.1.1.1 8.8.8.8; do
+            [ -n "$(dig +short A "$DOMAIN" @"$srv")" ] || erro "$DOMAIN sem registro A (via $srv)"
+            for t in A AAAA; do
+              for v in $(dig +short "$t" "$DOMAIN" @"$srv"); do
+                case "$t $v" in
+                  "A 185.199.108.153"|"A 185.199.109.153"|"A 185.199.110.153"|"A 185.199.111.153") ;;
+                  "AAAA 2606:50c0:8000::153"|"AAAA 2606:50c0:8001::153"|"AAAA 2606:50c0:8002::153"|"AAAA 2606:50c0:8003::153") ;;
+                  *) erro "$t $v (via $srv) não é do GitHub Pages: confira o painel de DNS (se lá estiver limpo, é o provedor recolocando, abra suporte)" ;;
+                esac
+              done
+            done
+          done
+
+          # 2) Site no ar por HTTPS
+          for p in $PATHS; do
+            code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 20 "https://$DOMAIN$p" || true)
+            [ "$code" = "200" ] || erro "https://$DOMAIN$p respondeu ${code:-sem resposta}"
+          done
+
+          # 3) Vencimento do domínio (Registro.br)
+          venc=$(curl -s --max-time 20 "https://rdap.registro.br/domain/$DOMAIN" \
+                 | jq -r '[.events[]? | select(.eventAction=="expiration") | .eventDate][0] // empty')
+          if [ -z "$venc" ]; then
+            echo "::warning::não consegui ler a data de vencimento de $DOMAIN"
+          else
+            dias=$(( ( $(date -d "$venc" +%s) - $(date +%s) ) / 86400 ))
+            echo "$DOMAIN vence em ${venc%%T*} (faltam $dias dias)"
+            [ "$dias" -ge "$DIAS_AVISO_VENCIMENTO" ] || erro "$DOMAIN vence em $dias dias (${venc%%T*}): renove o domínio"
+          fi
+
+          [ "$falhou" = 0 ] && echo "Tudo certo com $DOMAIN"
+          exit $falhou
