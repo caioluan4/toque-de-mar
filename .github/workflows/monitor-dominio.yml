@@ -10,6 +10,9 @@ on:
     - cron: "17 */6 * * *"   # a cada 6 horas
   workflow_dispatch:
 
+permissions:
+  actions: write
+
 env:
   DOMAIN: toquedemar.com.br
   PATHS: "/ /links/"
@@ -20,6 +23,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - name: Manter os agendamentos ligados
+        # O GitHub desliga sozinho os agendamentos de um repositório sem commits há 60 dias
+        # (aconteceu com as estatísticas da Casa do Camarão em 29/11/2026). Reativar pela API zera essa contagem.
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for wf in update-stats.yml monitor-dominio.yml; do
+            gh api -X PUT "repos/${{ github.repository }}/actions/workflows/$wf/enable" || echo "::warning::não consegui reativar $wf"
+          done
+
       - name: Verificar DNS, HTTPS e vencimento
         run: |
           set -u

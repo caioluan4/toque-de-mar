@@ -5,10 +5,24 @@ on:
     - cron: "0 */5 * * *"
   workflow_dispatch: {}
 
+permissions:
+  contents: read
+  actions: write
+
 jobs:
   update-stats:
     runs-on: ubuntu-latest
     steps:
+      - name: Manter os agendamentos ligados
+        # O GitHub desliga sozinho os agendamentos de um repositório sem commits há 60 dias
+        # (aconteceu com as estatísticas da Casa do Camarão em 29/11/2026). Reativar pela API zera essa contagem.
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for wf in update-stats.yml monitor-dominio.yml; do
+            gh api -X PUT "repos/${{ github.repository }}/actions/workflows/$wf/enable" || echo "::warning::não consegui reativar $wf"
+          done
+
       - uses: actions/checkout@v4
       - name: Atualiza o Gist com os dados do GoatCounter
         env:
